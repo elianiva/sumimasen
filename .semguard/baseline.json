@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "violations": [
+    {
+      "rule": "typescript/no-hardcoded-urls",
+      "bindings": {
+        "Text": "https://counters.internal/"
+      }
+    }
+  ]
+}

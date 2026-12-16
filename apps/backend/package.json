@@ -1,0 +1,16 @@
+{
+  "name": "@template/backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sentry/cloudflare": "11.27.0",
+    "@sentry/effect": "11.27.0",
+    "@template/counter": "workspace:*",
+    "@template/rpc": "workspace:*",
+    "effect": "4.2.1"
+  }
+}
