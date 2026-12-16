@@ -110,6 +110,8 @@ export default Alchemy.Stack(
         notFoundHandling: 'single-page-application',
         runWorkerFirst: [`${API_PREFIX}/*`, '/assets/*'],
       },
+      // Only prod owns the public hostname; other stages keep their workers.dev URL.
+      ...(stage === 'prod' && { domain: { name: 'sumimasen.elianiva.com' } }),
       compatibility,
       observability,
     })
