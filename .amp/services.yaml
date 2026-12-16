@@ -7,3 +7,13 @@ services:
     health: /
     portal:
       title: Website
+  studio:
+    # The Art Studio: static files with no build step. no-cache so an edit shows on reload.
+    command: >-
+      python3 -c "import http.server as s, functools, os;
+      H = type('H', (s.SimpleHTTPRequestHandler,), {'end_headers': lambda self: (self.send_header('Cache-Control', 'no-cache'), s.SimpleHTTPRequestHandler.end_headers(self))});
+      s.ThreadingHTTPServer(('0.0.0.0', int(os.environ.get('PORT', '4310'))), functools.partial(H, directory='studio')).serve_forever()"
+    port: 4310
+    health: /
+    portal:
+      title: Art Studio

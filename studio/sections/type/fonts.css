@@ -1,0 +1,39 @@
+/* Owned by the Type section. Loads every font the studio offers. PixelMplus10 and PixelMplus12 are
+   by itouhiro under the M+ FONT LICENSE. */
+@import url('https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Dela+Gothic+One&family=DotGothic16&family=Hachi+Maru+Pop&family=Kiwi+Maru:wght@400;500&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=Shippori+Antique&family=Silkscreen:wght@400;700&family=Tsukimi+Rounded:wght@400;500;700&family=VT323&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
+
+@font-face {
+  font-family: 'PixelMplus10';
+  src: url('https://cdn.jsdelivr.net/gh/itouhiro/PixelMplus@1.0.0/PixelMplus10-Regular.ttf')
+    format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PixelMplus10';
+  src: url('https://cdn.jsdelivr.net/gh/itouhiro/PixelMplus@1.0.0/PixelMplus10-Bold.ttf')
+    format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PixelMplus12';
+  src: url('https://cdn.jsdelivr.net/gh/itouhiro/PixelMplus@1.0.0/PixelMplus12-Regular.ttf')
+    format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PixelMplus12';
+  src: url('https://cdn.jsdelivr.net/gh/itouhiro/PixelMplus@1.0.0/PixelMplus12-Bold.ttf')
+    format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
