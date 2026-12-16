@@ -1,5 +1,5 @@
 import { Context, type Effect } from 'effect'
-import type { ApiError } from '@template/rpc'
+import type { ApiError } from '@sumimasen/rpc'
 
 /**
  * What the counter context needs from wherever counters live. The context
@@ -12,4 +12,4 @@ export class Counters extends Context.Service<
     readonly total: (counterId: string) => Effect.Effect<number, ApiError>
     readonly increment: (counterId: string, by: number) => Effect.Effect<number, ApiError>
   }
->()('template/backend/Counters') {}
+>()('sumimasen/backend/Counters') {}

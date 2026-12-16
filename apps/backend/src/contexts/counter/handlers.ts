@@ -1,5 +1,5 @@
 import * as Effect from 'effect/Effect'
-import { CounterRpc } from '@template/rpc'
+import { CounterRpc } from '@sumimasen/rpc'
 import { Counters } from './Counters.ts'
 
 export const CounterHandlers = CounterRpc.toLayer(

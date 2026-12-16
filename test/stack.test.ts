@@ -6,7 +6,7 @@ import * as Effect from 'effect/Effect'
 import * as Layer from 'effect/Layer'
 import { FetchHttpClient, HttpClient } from 'effect/http'
 import { RpcClient, RpcSerialization } from 'effect/rpc'
-import { Api, RPC_PATH } from '@template/rpc'
+import { Api, RPC_PATH } from '@sumimasen/rpc'
 import Stack from '../alchemy.run.ts'
 
 const { test, beforeAll, afterAll, deploy, destroy } = Test.make({

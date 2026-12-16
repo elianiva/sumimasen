@@ -6,7 +6,7 @@ import { Schema } from 'effect'
 import { FetchHttpClient } from 'effect/http'
 import * as HttpRouter from 'effect/http/HttpRouter'
 import { Rpc, RpcClient, RpcGroup, RpcSerialization, RpcServer } from 'effect/rpc'
-import { Api, ApiError, RPC_PATH, SystemRpc } from '@template/rpc'
+import { Api, ApiError, RPC_PATH, SystemRpc } from '@sumimasen/rpc'
 import { Counters } from './contexts/counter/Counters.ts'
 import { handlerFor } from './handler.ts'
 

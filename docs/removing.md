@@ -43,8 +43,8 @@ touches. After you remove one, `pnpm check`, `pnpm guard`, `pnpm typecheck`,
 9. Remove the packages:
 
    ```sh
-   pnpm --filter @template/web remove @sentry/browser @sentry/cloudflare @sentry/effect @sentry/vite-plugin
-   pnpm --filter @template/backend remove @sentry/cloudflare @sentry/effect
+   pnpm --filter @sumimasen/web remove @sentry/browser @sentry/cloudflare @sentry/effect @sentry/vite-plugin
+   pnpm --filter @sumimasen/backend remove @sentry/cloudflare @sentry/effect
    pnpm remove -w @sentry/rollup-plugin
    ```
 
@@ -86,8 +86,8 @@ Remove the counter once your first model replaces it, or to run without Domain.
    when no model is left.
 7. In `test/stack.test.ts`, remove the counter test, and remove
    `DomainCloudflare.providers()` when no model is left.
-8. Remove the dependencies: `@template/counter` from `apps/backend`, and
-   `@template/counter-server` and, with no model left, `@alchemy.run/domain` from
+8. Remove the dependencies: `@sumimasen/counter` from `apps/backend`, and
+   `@sumimasen/counter-server` and, with no model left, `@alchemy.run/domain` from
    the root. Run `pnpm install`.
 9. Run `pnpm exec semguard baseline` to drop the accepted
    `https://counters.internal/` origin from `.semguard/baseline.json`.

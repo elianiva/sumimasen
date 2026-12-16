@@ -1,5 +1,5 @@
 {
-  "name": "@template/web",
+  "name": "@sumimasen/web",
   "private": true,
   "type": "module",
   "imports": {
@@ -15,7 +15,7 @@
     "@sentry/browser": "11.27.0",
     "@sentry/cloudflare": "11.27.0",
     "@sentry/effect": "11.27.0",
-    "@template/rpc": "workspace:*",
+    "@sumimasen/rpc": "workspace:*",
     "effect": "4.2.1",
     "vite": "8.4.3"
   },

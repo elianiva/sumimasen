@@ -44,20 +44,6 @@ pnpm dev
 
 The Alchemy stack creates the website, API, and Counter Workers.
 
-## Rename the starter
-
-The package scope and stack name are still the starter's. Run the rename script once, before the
-first feature:
-
-```sh
-pnpm rename sumimasen
-pnpm install
-```
-
-It updates the package scope, the Alchemy stack name, page titles, the favicon
-label, and the test URL. It skips `pnpm-lock.yaml`; the
-install refreshes it.
-
 ## Environment
 
 Copy `.env.example` to `.env`. Sentry is optional: without a DSN the browser and

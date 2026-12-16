@@ -7,8 +7,8 @@ import * as Effect from 'effect/Effect'
 import * as Layer from 'effect/Layer'
 import * as Option from 'effect/Option'
 import * as Redacted from 'effect/Redacted'
-import CounterWorker from '@template/counter-server/CounterWorker'
-import { API_PREFIX } from '@template/rpc'
+import CounterWorker from '@sumimasen/counter-server/CounterWorker'
+import { API_PREFIX } from '@sumimasen/rpc'
 import { compatibility, observability } from './workers.ts'
 
 /**
@@ -53,7 +53,7 @@ const state = Layer.unwrap(
 )
 
 export default Alchemy.Stack(
-  'effect-ui-template',
+  'sumimasen',
   { providers: Layer.mergeAll(Cloudflare.providers(), DomainCloudflare.providers()), state },
   Effect.gen(function* () {
     const stage = yield* Alchemy.Stage

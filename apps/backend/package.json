@@ -1,5 +1,5 @@
 {
-  "name": "@template/backend",
+  "name": "@sumimasen/backend",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,8 +9,8 @@
   "dependencies": {
     "@sentry/cloudflare": "11.27.0",
     "@sentry/effect": "11.27.0",
-    "@template/counter": "workspace:*",
-    "@template/rpc": "workspace:*",
+    "@sumimasen/counter": "workspace:*",
+    "@sumimasen/rpc": "workspace:*",
     "effect": "4.2.1"
   }
 }

@@ -38,7 +38,6 @@ This repository is 住みません (Sumimasen), a top-down pixel-art puzzle RPG 
 - Read `.repos/effect/LLMS.md` before writing Effect code, and copy patterns from `.repos/effect` instead of guessing. It is a read-only clone at the installed version from `pnpm vendor:effect`. Never import from it or edit it.
 - Effect code rules, enforced by `effect-tsgo` in `pnpm typecheck` and by semguard in `pnpm guard`: no `try/catch` or `throw` in `Effect.gen`, no `new Error` in contexts (fail with a declared error), no global `fetch`, `console`, `Date`, or `Math.random` inside Effects, and `Effect.run*` only at entry points. Tests run Effects with `it.effect` or `it.layer` from `@effect/vitest`, never `Effect.run*`. A violation is an error, so fix the code instead of suppressing the rule.
 - `effect/ui` stays in `apps/web`. Components under `src/app` read remote data through a Query and import no `effect/rpc` or `effect/http`. Import no stylesheet except `styles.css`.
-- Run `pnpm rename <name>` once, before the first feature, to replace the template's package scope and stack name.
 
 ## Commands
 
@@ -49,7 +48,6 @@ This repository is 住みません (Sumimasen), a top-down pixel-art puzzle RPG 
 - `pnpm typecheck`, `pnpm test`, and `pnpm build` run through Turbo.
 - `pnpm test:stack` deploys `alchemy.run.ts` to local workerd and calls the API through the website origin. It needs no Cloudflare credentials.
 - `pnpm plan` previews the `prod` stack diff without applying it.
-- `pnpm rename <name>` replaces the template's package scope and stack name.
 - `.agents/setup` prepares a fresh orb: Node 26, pnpm 12, `.env`, and dependencies.
 - `.agents/resume` repairs the hooks and `.env` after an orb wakes. It does not install dependencies.
 - `pnpm deploy` changes Cloudflare infrastructure. Do not run it without explicit approval. The manual `Deploy` workflow does the same thing.
