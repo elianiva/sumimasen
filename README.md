@@ -1,24 +1,29 @@
-# ace-template
+# Sumimasen
 
-A strict full-stack starter for Cloudflare Workers, built with Alchemy and
-Effect. Cloudflare runs the code and Alchemy owns the infrastructure. Effect 4
-owns the server and the shared contract, and Effect UI (`effect/ui`, which
-ships inside `effect`) renders the browser app. Panda CSS styles it.
+住みません (Sumimasen) is a top-down pixel-art puzzle RPG for Japanese learners. You just moved to a
+small Japanese town, and you solve problems for its people by walking up to them and speaking
+Japanese out loud. Gemini 4 Live voices every NPC, and NPCs do not understand English. The game
+engine decides what an NPC may reveal or hand over, so you can charm an NPC but cannot talk the
+answer out of one.
 
-The website and the API are separate apps. Alchemy composes them into one
-deployment, with a service binding routing same-origin API requests to the
-backend. Durable state lives in Alchemy Domain models, each in its own private
-Worker that the API reaches through another service binding.
+The name is a pun. すみません ("excuse me", "sorry") is the word a newcomer says to everyone, and
+住みません reads as "I don't live here".
 
-The starter also includes:
+The game is in design. The code is still the starter it grew from: an Effect and Effect UI app on
+Cloudflare Workers with Alchemy. The first milestone is a voice spike: one NPC, voiced live, that
+follows the game's rules ([Scope and roadmap](docs/design/14-scope-and-roadmap.md)).
 
-- An Effect RPC client that Effect UI components read through Effect UI Query.
-- Sentry errors, traces, and profiles in the browser, and errors and traces in
-  both Workers. Without a DSN the SDK stays off.
-- A per-IP rate limit at the website Worker that fails open.
-- An example Alchemy Domain model, a counter, hosted on Durable Objects and
-  reached from the API through a port.
-- A D1 store recipe, a platform adapter seam, and a manual deploy workflow.
+## Design
+
+- [Game design document](docs/design/index.md): the pillars, conversations, proximity voice,
+  Scenarios and the generator, puzzles, Levels, art, audio, technology, tuning, and Chapter 1.
+- [CONTEXT.md](CONTEXT.md): the game vocabulary. Code, UI copy, and the design use these words.
+- [Gemini Live research](docs/research/gemini-live.md): what the Live API supports, with sources.
+
+The planned stack is Ritmo for the simulation, PixiJS for rendering, Effect for everything else, and
+Gemini 4 Live for NPC voices, with ephemeral tokens from the API Worker so the browser talks to Gemini
+directly. Single player comes first. Co-op comes later with lockstep netcode
+([Technology](docs/design/11-technology.md)).
 
 ## Apps and packages
 
@@ -39,17 +44,18 @@ pnpm dev
 
 The Alchemy stack creates the website, API, and Counter Workers.
 
-## Make it yours
+## Rename the starter
 
-Run the rename script once, before the first feature:
+The package scope and stack name are still the starter's. Run the rename script once, before the
+first feature:
 
 ```sh
-pnpm rename my-app
+pnpm rename sumimasen
 pnpm install
 ```
 
 It updates the package scope, the Alchemy stack name, page titles, the favicon
-label, the test URL, and the README heading. It skips `pnpm-lock.yaml`; the
+label, and the test URL. It skips `pnpm-lock.yaml`; the
 install refreshes it.
 
 ## Environment
@@ -93,7 +99,7 @@ CI workflow.
 
 The API Worker has no `workers.dev` URL. The website reaches it through its service binding, so the RPC endpoint has one public origin. Remove `workersDev: false` in `alchemy.run.ts` when the API needs its own URL or custom domain.
 
-## Design notes
+## Engineering notes
 
 - Read [Architecture](docs/architecture.md) for app, backend, and RPC boundaries.
 - Read [Tooling](docs/tooling.md) for Vite+, Turbo, `tsrs`, and Oxfmt/Oxlint responsibilities.

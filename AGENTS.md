@@ -1,6 +1,14 @@
 # Repository guide
 
-This repository is a pnpm monorepo for an Effect + Effect UI application deployed to Cloudflare with Alchemy.
+This repository is 住みません (Sumimasen), a top-down pixel-art puzzle RPG where the player speaks Japanese to NPCs voiced by Gemini 4 Live. It is a pnpm monorepo for an Effect + Effect UI application deployed to Cloudflare with Alchemy.
+
+## Game design
+
+- `docs/design/` is the game design document. Read `docs/design/index.md` before changing game behavior, and update the page that owns a subject in the same change.
+- Record a design decision in the design page it affects: what the game does, the alternatives it did not take, and why. Do not add ADRs or a separate decision log.
+- `CONTEXT.md` is the game vocabulary. Use its terms in code, UI copy, and docs, and add a term there before using a new one.
+- `docs/research/gemini-live.md` holds facts about the Gemini Live API with their sources. Add a source for each new fact, and mark facts that a spike must still verify.
+- Design pages describe the game in the present tense, one decision per paragraph, with tradeoffs named. They may state balance numbers by hand; `docs/design/12-tuning.md` lists the knobs.
 
 ## Package boundaries
 
